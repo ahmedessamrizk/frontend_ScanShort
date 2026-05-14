@@ -17,7 +17,7 @@ export default function NewLinkForm({ onSuccess, submitLabel = 'Shorten' }) {
             const payload = { baseUrl: data.baseUrl }
             if (isAuthenticated) {
                 if (data.customCode) payload.customCode = data.customCode
-                if (data.expiresAt) payload.expiresAt = data.expiresAt
+                if (data.expiresAt) payload.expiresAt = new Date(data.expiresAt).toISOString()
                 if (data.allowDuplicate) payload.allowDuplicate = data.allowDuplicate
             }
             const res = await createUrl(payload)

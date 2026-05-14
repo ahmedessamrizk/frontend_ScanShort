@@ -81,7 +81,7 @@ export default function Dashboard() {
 
   const onUpdateExpiry = async (data) => {
     try {
-      const result = await updateExpiration(expiryUrl.id, { expiresAt: data.expiresAt })
+      const result = await updateExpiration(expiryUrl.id, { expiresAt: new Date(data.expiresAt).toISOString() })
       if (result.success) {
         console.log("success expiration!");
         toast.success('Expiry date updated')
