@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import {
   Sun,
   Moon,
-  Link2,
   LogOut,
   LayoutDashboard,
   Menu,
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/hooks/useTheme";
+import logo from '@/assets/logo.png';
 
 export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
@@ -33,7 +33,7 @@ export default function Navbar() {
           onClick={closeMenu}
           className="flex items-center gap-2 text-xl font-bold text-slate-800 dark:text-slate-100"
         >
-          <Link2 className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+          <img src={logo} alt="ScanShort" className="h-7 w-7" />
           ScanShort
         </Link>
 
