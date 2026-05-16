@@ -5,6 +5,8 @@ import { useAuth } from '@/context/AuthContext'
 import { handleApiError } from '@/utils/handleApiError'
 import FormField from '@/components/ui/FormField'
 import Button from '@/components/ui/Button'
+import Tooltip from '@/components/ui/Tooltip'
+import { Info } from 'lucide-react'
 import { toast } from 'sonner'
 
 export default function NewLinkForm({ onSuccess, submitLabel = 'Shorten' }) {
@@ -45,6 +47,9 @@ export default function NewLinkForm({ onSuccess, submitLabel = 'Shorten' }) {
                         <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-white/70 cursor-pointer">
                             <input type="checkbox" {...register('allowDuplicate')} className="rounded border-slate-300 dark:border-slate-600 accent-blue-600" />
                             Allow duplicate
+                            <Tooltip label="Allow creating multiple short links for the same URL">
+                                <Info className="h-3.5 w-3.5 text-slate-400 dark:text-white/30 cursor-help" />
+                            </Tooltip>
                         </label>
                     </div>
                 )}
